@@ -97,9 +97,36 @@ Open the build diagram: [`diagrams/ard01_build_diagram.png`](diagrams/ard01_buil
 
 ![Lesson 1 build diagram](diagrams/ard01_build_diagram.png)
 
-### Set up
+### Add the Arduino Uno R4 WiFi part to Fritzing (one time only)
+
+Fritzing does not come with our board, the **Arduino Uno R4 WiFi**. We keep a copy of the part in our GitHub repository. You only need to do this **once on each computer**. If someone already did it on your computer, skip to [Set up](#set-up).
+
+**Step 1: Download the part from GitHub**
+
+1. Go to the part's page on our GitHub: [Arduino-UNO-R4-WiFi-Female-Headers.fzpz](https://github.com/42mcmaster/programming/blob/main/arduinoFundamentals/arduinoParts/Arduino-UNO-R4-WiFi-Female-Headers.fzpz)
+   (In the repository, it is in the **`arduinoFundamentals/arduinoParts`** folder.)
+2. Click the **Download raw file** button. It is the small down-arrow icon near the top right of the file box.
+3. The file saves to your **Downloads** folder. It ends in **`.fzpz`**, which is the file type for a Fritzing part.
+
+**Step 2: Open the part in Fritzing**
 
 1. Open **Fritzing**.
+2. Click **File > Open**.
+3. Go to your **Downloads** folder and pick **`Arduino-UNO-R4-WiFi-Female-Headers.fzpz`**. Click **Open**.
+4. Fritzing adds the part to the **MINE** section of the **Parts** panel (right side of the window). If Fritzing asks a question about the part, click **OK** or **Yes**.
+
+**Step 3: Check that it worked**
+
+1. In the **Parts** panel, click **MINE** (in the list of part groups on the left side of the Parts panel).
+2. You should see the Arduino board. Hover over it. Its name is **Arduino UNO R4 WiFi**.
+
+You can also find it any time by typing **R4** in the Parts search.
+
+> **If it doesn't work:** use the **Arduino Uno (Rev3)** part that comes with Fritzing. The pins are in the same places, so your wiring will come out the same.
+
+### Set up
+
+1. Open **Fritzing** (if it isn't open already).
 2. Click **New Sketch** (or File > New).
 3. Make sure you are in **Breadboard** view (tab at the top of the window).
 4. A breadboard is usually already on the screen. If not, find **Breadboard** in the **Parts** panel (right side) and drag one in.
@@ -108,7 +135,7 @@ Open the build diagram: [`diagrams/ard01_build_diagram.png`](diagrams/ard01_buil
 
 Use the **search** (magnifying glass) in the Parts panel to find each part. Drag each one onto the screen.
 
-1. Search **Arduino Uno** and drag it to the **left** of the breadboard. (If there is an "Uno R4 WiFi" part, use it. If not, use **Arduino Uno (Rev3)**. The power pins are in the same place.)
+1. Click **MINE** in the Parts panel (or search **R4**) and drag the **Arduino UNO R4 WiFi** to the **left** of the breadboard. Find the **5V** and **GND** pins on its bottom edge. Hover over a pin to see its name.
 2. Search **resistor** and drag one in. Click it, then look at the **Inspector** panel. Change **resistance** to **1kΩ**. Check that the color bands on screen change. (Fritzing may draw a tan 4-band resistor: brown, black, red. That is still 1K. It just uses the 4-band style.)
 3. Search **LED** and drag in a red LED. Hover your mouse over each leg. Fritzing shows the leg's name: **anode (+)** or **cathode (−)**. In Fritzing's picture, the anode (long, +) leg is drawn with a **bend**.
 

@@ -51,7 +51,7 @@ Each lesson folder has:
 - Arduino Uno R4 WiFi and a USB-C cable
 - Breadboard, jumper wires, LEDs, 1K (1,000 Ω) resistors (more parts in later lessons)
 - [Arduino IDE](https://www.arduino.cc/en/software) (starting in Lesson 2)
-- [Fritzing](https://fritzing.org/)
+- [Fritzing](https://fritzing.org/), plus our **Arduino Uno R4 WiFi** part for Fritzing from the [`arduinoParts`](arduinoParts/) folder (Lesson 1 shows how to add it)
 
 ## Safety Rules
 
@@ -67,6 +67,7 @@ Each lesson folder has:
 arduinoFundamentals/
 ├── README.md
 ├── GLOSSARY.md            ← every term from every lesson
+├── arduinoParts/          ← Fritzing part for the Arduino Uno R4 WiFi (.fzpz)
 ├── ard01_oneLED/
 │   ├── ard01_Walkthrough.md
 │   ├── ard01_StudyGuide.md
