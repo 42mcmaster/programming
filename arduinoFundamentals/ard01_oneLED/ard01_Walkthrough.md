@@ -162,7 +162,40 @@ Follow the numbered steps on the build diagram:
 
 **Save your file** as `ard01_oneLED.fzz`.
 
-> Newer versions of Fritzing have a **Simulate** button. If yours does, try it. The LED on screen may light up.
+### Extra: Test the circuit with Fritzing's simulator
+
+Fritzing has a **Simulate** button that shows whether an LED would light up. Two things to know first:
+
+- The simulator **does not work with Arduino boards**. The Arduino turns gray and gives no power. To simulate, you swap the Arduino for a **battery**.
+- The simulator only works with parts that have a simulation model. Use parts from the **SIM** section of the Parts panel. A part that turns **gray** when you press Simulate is being skipped.
+
+**Set it up:**
+
+1. Save your file first (`ard01_oneLED.fzz`). Then click **File > Save As** and name the copy `ard01_simulate.fzz`, so your real file stays the same.
+2. Delete the Arduino and its two wires.
+3. In the Parts panel, open the **SIM** section. Drag in a **battery**. In the **Inspector**, set its **voltage** to **5V**.
+4. Connect the battery's **+** to the **+ rail** and its **−** to the **− rail**.
+5. Replace the LED and resistor with the LED and resistor from the **SIM** section. Put them in the same holes as before.
+6. In the Inspector, set the resistor to **220Ω** (for the simulator only, see below).
+7. Click **Simulate**. The LED on screen should light up.
+
+**Why 220Ω in the simulator, when the real circuit uses 1K?**
+
+Try it: set the resistor to **1kΩ** and simulate again. The LED on screen goes dark, even though your real LED lights up fine with 1K.
+
+This is because the simulator is only a **model** of the real world. With 1K, only about **3 mA** flows. A real LED gives off plenty of visible light at 3 mA, but Fritzing's simulator treats that small a current as "off." It only shows the LED as lit with more current, like the 14 mA you get with 220Ω.
+
+This is an important lesson: **a simulator is a helpful tool, but it is not the real thing.** When the screen and the real circuit disagree, trust the real circuit. That is why we always build and test on a real breadboard.
+
+> **Do not** use 220Ω on your real breadboard. In Lesson 2 the LED moves to an Arduino pin, and 220Ω would pull more current than an Uno R4 pin can safely give. Real circuits always use **1K**.
+
+**Try these while the simulator is on:**
+
+- Flip the LED around. What happens?
+- Change the resistor to **10kΩ**, then **100kΩ**. What happens?
+- Change the resistor to **10Ω**. Fritzing may show a **smoke** symbol. That means the LED is getting too much current and would burn out in real life.
+
+> If you don't see a **Simulate** button: go to **Edit > Preferences** (on a Mac: **Fritzing > Settings**), open the **Beta Features** tab, and turn on the simulator.
 
 ---
 
