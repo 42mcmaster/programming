@@ -1,0 +1,6 @@
+# Teacher-only materials (solutions, answer keys, notes)
+teacher/
+**/teacher/
+
+# OS files
+.DS_Store
