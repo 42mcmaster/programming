@@ -66,6 +66,11 @@ Each lesson folder has:
 
 Design a game controller, build it on a breadboard, lay it out as a circuit board in Fritzing, mill it on the Nomad 3, solder it, and program it to work as a USB controller.
 
+## Reference
+
+- [Arduino Uno R4 WiFi: Parts of the Board](reference/arduinoR4_BoardGuide.md): what every part of the board is and what it does
+- [Glossary](GLOSSARY.md): every term from every lesson
+
 ## What You Need
 
 - Arduino Uno R4 WiFi and a USB-C cable
@@ -88,6 +93,7 @@ arduinoFundamentals/
 ├── README.md
 ├── GLOSSARY.md            ← every term from every lesson
 ├── arduinoParts/          ← Fritzing part for the Arduino Uno R4 WiFi (.fzpz)
+├── reference/             ← board guide and other reference material
 ├── ard01_oneLED/
 │   ├── ard01_Walkthrough.md
 │   ├── ard01_StudyGuide.md

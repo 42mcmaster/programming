@@ -42,6 +42,8 @@ Open the parts picture: [`diagrams/ard01_parts_closeup.png`](diagrams/ard01_part
 
 ![Lesson 1 parts up close](diagrams/ard01_parts_closeup.png)
 
+> **The Arduino board itself:** for a labeled picture of every part of the board, see [Arduino Uno R4 WiFi: Parts of the Board](../reference/arduinoR4_BoardGuide.md). For this lesson, you only need the **5V** and **GND** pins.
+
 ### The LED
 
 Pick up an LED from your kit and look closely.

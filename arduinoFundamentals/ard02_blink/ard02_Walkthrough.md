@@ -184,7 +184,7 @@ Now you'll change your Lesson 1 circuit so pin **D8** powers the LED instead of 
 3. Make a new wire from Arduino pin **D8** to hole **f5**. Right-click it and pick an orange (or any color except red or black) **Wire Color**.
 4. Check that no wire or leg ends are red. Save.
 
-> Hover over the Arduino's pins to find **D8**. On the real board, the digital pins (D0 to D13) are along the **top** edge.
+> Hover over the Arduino's pins to find **D8**. On the real board, the digital pins (D0 to D13) are along the **top** edge. For a labeled picture of the whole board, see [Arduino Uno R4 WiFi: Parts of the Board](../reference/arduinoR4_BoardGuide.md).
 
 ### Then for real
 
