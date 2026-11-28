@@ -11,7 +11,7 @@ This guide explains everything in Lesson 1. Use it to study, and keep it as a re
 5. [The Breadboard](#5-the-breadboard)
 6. [The LED](#6-the-led)
 7. [The Resistor](#7-the-resistor)
-8. [Why 470 Ω? (The Math)](#8-why-470--the-math)
+8. [Why 1K? (The Math)](#8-why-1k-the-math)
 9. [Reading a Circuit Diagram (Schematic)](#9-reading-a-circuit-diagram-schematic)
 10. [Safety Rules](#10-safety-rules)
 11. [Words to Know](#11-words-to-know)
@@ -44,7 +44,7 @@ These three words come up in every lesson. A good way to think about them is **w
 - More **voltage** (more push) → more current flows.
 - More **resistance** (narrower pipe) → less current flows.
 
-**Small units:** the currents we use are very small, so we use **milliamps (mA)**. 1 milliamp = 1/1000 of an amp. So 6 mA = 0.006 A.
+**Small units:** the currents we use are very small, so we use **milliamps (mA)**. 1 milliamp = 1/1000 of an amp. So 3 mA = 0.003 A.
 
 **Where the voltage comes from:** in our lessons, the Arduino supplies the voltage. Its **5V pin** pushes with 5 volts.
 
@@ -151,18 +151,37 @@ A **resistor** adds resistance to a circuit. It limits the current so other part
 
 - It works **either way around**. It has no + or − side.
 - Its value is measured in **ohms (Ω)**.
-- Its value is shown by colored **bands**.
+- Its value is shown by colored **bands** painted on it.
+- **Our resistor for every LED in this class is 1K (1,000 Ω).**
 
-### Reading the color bands (4-band resistors)
+### Reading the labels on the resistor bags
 
-Hold the resistor so the **gold band is on the right**. Read from the left.
+The resistors in our kits come in bags or strips with short labels. Here is how to read them:
+
+| Label | Means | Value |
+|---|---|---|
+| **R** | ohms | 220R = 220 Ω |
+| **K** | thousand ohms | 1K = 1,000 Ω, 10K = 10,000 Ω |
+| **M** | million ohms | 1M = 1,000,000 Ω |
+| A letter in the middle | The letter is also the decimal point | 5K1 = 5.1K = 5,100 Ω |
+
+Our kits have: 10R, 100R, 220R, 330R, **1K**, 2K, 5K1, 10K, 100K, 1M.
+
+### Reading the color bands (5-band resistors)
+
+Our kit resistors are **blue with 5 bands**. If you lose track of which bag a resistor came from, you can read its value from the bands.
 
 | Band | Meaning |
 |---|---|
 | 1st band | First digit |
 | 2nd band | Second digit |
-| 3rd band | How many zeros to add |
-| 4th band (gold or silver) | Tolerance: how accurate the value is. Gold = ±5%. Silver = ±10%. |
+| 3rd band | Third digit |
+| 4th band | How many zeros to add |
+| 5th band | Tolerance: how accurate the value is. Brown = ±1%. |
+
+**Which end do I start from?** Look for the **wider gap**. The gap between the 4th and 5th bands is a little wider than the others. Hold the resistor so the wider gap is on the **right**, then read from the **left**.
+
+This matters. Our 1K resistor read the right way is **brown, black, black, brown, brown** = 1, 0, 0, plus 1 zero = **1,000 Ω**. Read backward, the same resistor looks like brown, brown, black, black, brown, which would mean 110 Ω.
 
 **Color code:**
 
@@ -174,23 +193,25 @@ Hold the resistor so the **gold band is on the right**. Read from the left.
 | Orange | 3 | Gray | 8 |
 | Yellow | 4 | White | 9 |
 
-**Our resistor:** yellow (4), violet (7), brown (add 1 zero), gold (±5%) → **4, 7, 0 → 470 Ω**.
+**Our resistor:** brown (1), black (0), black (0), brown (add 1 zero), brown (±1%) → **1, 0, 0, 0 → 1,000 Ω = 1K**.
 
-**More examples:**
+**More examples from our kit (5-band):**
 
 | Bands | Digits | Zeros | Value |
 |---|---|---|---|
-| Brown, black, red, gold | 1, 0 | 2 zeros | 1,000 Ω (1 kΩ) |
-| Red, red, brown, gold | 2, 2 | 1 zero | 220 Ω |
-| Brown, black, orange, gold | 1, 0 | 3 zeros | 10,000 Ω (10 kΩ) |
+| Red, red, black, black, brown | 2, 2, 0 | none | 220 Ω (220R) |
+| Orange, orange, black, black, brown | 3, 3, 0 | none | 330 Ω (330R) |
+| Brown, black, black, red, brown | 1, 0, 0 | 2 zeros | 10,000 Ω (10K) |
 
-**5-band resistors:** some kits use resistors with 5 bands. The first **three** bands are digits, the 4th is the number of zeros, and the 5th is tolerance. 470 Ω on a 5-band resistor is **yellow, violet, black, black, brown** (4, 7, 0, and no extra zeros).
+> **Tip:** brown and black can be hard to tell apart on a blue resistor, especially under classroom lights. Hold it near a window or a bright light. When in doubt, take it from the bag labeled **1K**.
 
-> **k** means "thousand." 1 kΩ = 1,000 Ω. 10 kΩ = 10,000 Ω.
+### 4-band resistors
+
+You will also see resistors with only **4 bands**, usually with a tan body. They work the same way, but there are only **two** digit bands, then the zeros band, then a gold or silver tolerance band. Hold the gold or silver band on the right. A 1K resistor with 4 bands is **brown, black, red, gold** (1, 0, plus 2 zeros).
 
 ---
 
-## 8. Why 470 Ω? (The Math)
+## 8. Why 1K? (The Math)
 
 There is one simple rule that connects voltage, current, and resistance. It is called **Ohm's Law**:
 
@@ -209,15 +230,24 @@ Current = Voltage ÷ Resistance        I = V ÷ R
 1. The Arduino gives **5 volts**.
 2. A red LED uses up about **2 volts** to light up.
 3. That leaves **5 − 2 = 3 volts** for the resistor.
-4. Current = 3 V ÷ 470 Ω = **0.0064 A** = about **6 mA**.
+4. Current = 3 V ÷ 1,000 Ω = **0.003 A** = **3 mA**.
 
-About 6 mA makes a red LED nice and bright, and it is a safe amount.
+3 mA lights a red LED clearly. It's not as bright as it could be, but it is very safe.
 
 ### Why it matters for our board
 
-In Lesson 2, the LED will be powered from one of the Arduino's **digital pins** instead of the 5V pin. On the **Uno R4**, each digital pin can only safely give out about **8 mA**. Many online tutorials were written for older boards that could give out much more, so they use smaller resistors (like 220 Ω). On the R4, a 220 Ω resistor could pull too much current from a pin.
+In Lesson 2, the LED will be powered from one of the Arduino's **digital pins** instead of the 5V pin. On the **Uno R4**, each digital pin can only safely give out about **8 mA**. Many online tutorials were written for older boards that could give out much more, so they use smaller resistors like 220 Ω.
 
-**That is why we use 470 Ω for every LED in this class.** It keeps us under the 8 mA limit.
+Here is what each resistor in our kit would do with a red LED on an R4 pin:
+
+| Resistor | Current (3 V ÷ resistance) | OK for an R4 pin? |
+|---|---|---|
+| 220R | 3 ÷ 220 = about 14 mA | **No.** Too much. |
+| 330R | 3 ÷ 330 = about 9 mA | **No.** Just over the limit. |
+| **1K** | 3 ÷ 1,000 = **3 mA** | **Yes.** Safely under 8 mA. |
+| 2K | 3 ÷ 2,000 = 1.5 mA | Yes, but the LED is dim. |
+
+**That is why we use 1K for every LED in this class.** It keeps us well under the 8 mA limit, even if you use several LEDs at once. (All the pins together can only give about 60 mA.)
 
 ### What if there were no resistor?
 
@@ -246,7 +276,7 @@ Fritzing draws a schematic for you in its **Schematic** view. As your circuits g
 
 1. **Unplug the USB cable** before you build or change a circuit.
 2. **Check your circuit before plugging in.** Trace the path from 5V to GND with your finger.
-3. **Every LED gets a resistor.** Use 470 Ω.
+3. **Every LED gets a resistor.** Use 1K (1,000 Ω).
 4. **Never connect 5V (or the + rail) straight to GND (or the − rail).** That is a short circuit.
 5. If anything gets **hot**, smells like burning, or the Arduino's power light goes out, **unplug right away** and tell the teacher.
 
@@ -289,11 +319,11 @@ Fritzing draws a schematic for you in its **Schematic** view. As your circuits g
 2. On a breadboard, are holes **f7** and **j7** connected? What about **e7** and **f7**? Explain.
 3. You have an LED with legs cut to the same length. How can you tell which side is negative?
 4. Why does an LED need a resistor?
-5. A resistor has the bands **red, red, brown, gold**. What is its value?
-6. A resistor has the bands **brown, black, orange, gold**. What is its value?
+5. A blue 5-band resistor has the bands **red, red, black, black, brown**. What is its value?
+6. What does the bag label **5K1** mean? Write it as a plain number of ohms.
 7. What is the difference between an open circuit and a short circuit? Which one is dangerous?
-8. Use Ohm's Law: if 3 volts are across a 1,000 Ω resistor, how much current flows? Give your answer in mA.
-9. Why do we use 470 Ω instead of 220 Ω with the Uno R4?
+8. Use Ohm's Law: if 3 volts are across a 2,000 Ω (2K) resistor, how much current flows? Give your answer in mA.
+9. Why do we use 1K instead of 220R with the Uno R4?
 10. In a schematic, which side of the LED symbol is the long leg?
 
 <details>
@@ -303,11 +333,11 @@ Fritzing draws a schematic for you in its **Schematic** view. As your circuits g
 2. f7 and j7: **yes**, same column, same half. e7 and f7: **no**, the middle gap separates the halves.
 3. Look for the **flat edge** on the rim of the bulb. That side is negative (−).
 4. An LED doesn't limit its own current. Without a resistor, too much current flows and burns it out.
-5. 2, 2, one zero = **220 Ω**.
-6. 1, 0, three zeros = **10,000 Ω (10 kΩ)**.
+5. 2, 2, 0, no extra zeros = **220 Ω**.
+6. 5K1 = 5.1 thousand ohms = **5,100 Ω**.
 7. Open circuit = a gap, nothing flows (safe). Short circuit = power straight to ground, huge current (dangerous).
-8. I = 3 ÷ 1000 = 0.003 A = **3 mA**.
-9. Each R4 digital pin can only safely give about 8 mA. 470 Ω keeps the LED at about 6 mA. 220 Ω would be about 14 mA, which is too much.
+8. I = 3 ÷ 2000 = 0.0015 A = **1.5 mA**.
+9. Each R4 digital pin can only safely give about 8 mA. 1K keeps the LED at about 3 mA. 220R would be about 14 mA, which is too much.
 10. The **triangle** side is the long leg (+). The line side is the short leg (−).
 
 </details>

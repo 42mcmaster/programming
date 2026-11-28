@@ -22,6 +22,8 @@ Every term from every lesson, in alphabetical order. The lesson where each term 
 | **LED** | Light-emitting diode. A part that lights up when electricity flows through it in the right direction. (L1) |
 | **Milliamp (mA)** | 1/1000 of an amp. (L1) |
 | **Ohm (Ω)** | The unit of resistance. (L1) |
+| **R / K / M (resistor labels)** | R = ohms, K = thousand ohms, M = million ohms. 220R = 220 Ω, 1K = 1,000 Ω, 5K1 = 5,100 Ω. (L1) |
+| **Tolerance** | How accurate a resistor's value is. Shown by the last color band. Brown = ±1%. (L1) |
 | **Ohm's Law** | V = I × R. The rule connecting voltage, current, and resistance. (L1) |
 | **Open circuit** | A circuit with a gap in it. Nothing flows. (L1) |
 | **Rail** | A long row of connected holes along the edge of a breadboard, used for + (power) or − (ground). (L1) |

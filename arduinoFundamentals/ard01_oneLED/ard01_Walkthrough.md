@@ -29,7 +29,7 @@ You will build the circuit **two times**:
 | USB-C cable | 1 | Connects the Arduino to the computer |
 | Breadboard | 1 | White plastic board full of holes |
 | LED (any color, red is easiest to see) | 1 | Small colored bulb with two metal legs |
-| 470 Ω resistor | 1 | Small tan part with colored stripes: **yellow, violet, brown, gold** |
+| 1K resistor (1,000 Ω) | 1 | Small **blue** part with 5 colored stripes: **brown, black, black, brown, brown**. Take it from the bag labeled **1K**. |
 | Jumper wires | 4 | Wires with a metal pin on each end. 2 red, 2 black if you have them |
 
 **Safety rule for every lesson:** keep the USB cable **unplugged** while you build or change a circuit. Plug it in only after you check your work.
@@ -59,7 +59,8 @@ Pick up an LED from your kit and look closely.
 ### The resistor
 
 - It is a small tan part with colored stripes (called **bands**).
-- Our resistor is **470 Ω** (say "470 ohms"). Its bands are **yellow, violet, brown, gold**.
+- Our resistor is **1K**, which means **1,000 Ω** (say "one thousand ohms" or "one K"). Its bands are **brown, black, black, brown, brown**.
+- To read the bands, hold the resistor so the **wider gap** between bands is on the right. Then read left to right. (The [Study Guide](ard01_StudyGuide.md#7-the-resistor) explains how.)
 - A resistor works **either way around**. Direction does not matter.
 - **Its job:** slow down the electricity so the LED does not get too much and burn out.
 
@@ -108,7 +109,7 @@ Open the build diagram: [`diagrams/ard01_build_diagram.png`](diagrams/ard01_buil
 Use the **search** (magnifying glass) in the Parts panel to find each part. Drag each one onto the screen.
 
 1. Search **Arduino Uno** and drag it to the **left** of the breadboard. (If there is an "Uno R4 WiFi" part, use it. If not, use **Arduino Uno (Rev3)**. The power pins are in the same place.)
-2. Search **resistor** and drag one in. Click it, then look at the **Inspector** panel. Change **resistance** to **470Ω**. Check that the color bands on screen change to yellow, violet, brown.
+2. Search **resistor** and drag one in. Click it, then look at the **Inspector** panel. Change **resistance** to **1kΩ**. Check that the color bands on screen change. (Fritzing may draw a tan 4-band resistor: brown, black, red. That is still 1K. It just uses the 4-band style.)
 3. Search **LED** and drag in a red LED. Hover your mouse over each leg. Fritzing shows the leg's name: **anode (+)** or **cathode (−)**. In Fritzing's picture, the anode (long, +) leg is drawn with a **bend**.
 
 ### Place the parts and wires

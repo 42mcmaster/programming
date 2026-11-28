@@ -49,7 +49,7 @@ Each lesson folder has:
 ## What You Need
 
 - Arduino Uno R4 WiFi and a USB-C cable
-- Breadboard, jumper wires, LEDs, 470 Ω resistors (more parts in later lessons)
+- Breadboard, jumper wires, LEDs, 1K (1,000 Ω) resistors (more parts in later lessons)
 - [Arduino IDE](https://www.arduino.cc/en/software) (starting in Lesson 2)
 - [Fritzing](https://fritzing.org/)
 
@@ -57,7 +57,7 @@ Each lesson folder has:
 
 1. Unplug the USB cable before building or changing a circuit.
 2. Check your circuit before plugging in.
-3. Every LED gets a resistor. Use 470 Ω.
+3. Every LED gets a resistor. Use 1K (1,000 Ω).
 4. Never connect 5V straight to GND. That's a short circuit.
 5. If anything gets hot or smells like burning, unplug right away and tell the teacher.
 
