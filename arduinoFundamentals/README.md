@@ -31,25 +31,45 @@ Each lesson folder has:
 
 ## Lessons
 
+### Unit 1: Electronics and First Code
+
 | # | Lesson | Status |
 |---|---|---|
-| 1 | [Light One LED (No Code)](ard01_oneLED/ard01_Walkthrough.md) | Ready for review |
-| 2 | Blink: Control an LED with Code | Planned |
-| 3 | Variables and the Serial Monitor | Planned |
-| 4 | Two or Three LEDs: Light Sequences | Planned |
-| 5 | Pushbutton Input | Planned |
-| 6 | Two Buttons: AND, OR, NOT | Planned |
-| 7 | Potentiometer: Analog Input | Planned |
-| 8 | Binary Counter | Planned |
-| 9 | Functions: Morse Code | Planned |
-| 10 | The Built-In LED Matrix | Planned |
-| 11 | Light Sensor | Planned |
-| 12 | Build Your Own: Design, Breadboard, PCB | Planned |
+| 1 | [Light One LED (No Code)](ard01_oneLED/ard01_Walkthrough.md) | Ready |
+| 2 | [Blink an LED with Code](ard02_blink/ard02_Walkthrough.md) | Ready for review |
+| 3 | Traffic Light | Planned |
+
+### Unit 2: Inputs and Decisions
+
+| # | Lesson | Status |
+|---|---|---|
+| 4 | Pushbutton | Planned |
+| 5 | Two Buttons and a Buzzer | Planned |
+| 6 | LED Chaser | Planned |
+
+### Unit 3: Analog Input, Joystick, and Displays
+
+| # | Lesson | Status |
+|---|---|---|
+| 7 | Potentiometer and Dimming | Planned |
+| 8 | Joystick | Planned |
+| 9 | Displays | Planned |
+
+### Unit 4: Sensors and IoT
+
+| # | Lesson | Status |
+|---|---|---|
+| 10 | Sensors | Planned |
+| 11 | WiFi and Phone Dashboard | Planned |
+
+### Unit 5: Capstone: USB Game Controller
+
+Design a game controller, build it on a breadboard, lay it out as a circuit board in Fritzing, mill it on the Nomad 3, solder it, and program it to work as a USB controller.
 
 ## What You Need
 
 - Arduino Uno R4 WiFi and a USB-C cable
-- Breadboard, jumper wires, LEDs, 1K (1,000 Ω) resistors (more parts in later lessons)
+- SunFounder Elite Explorer Kit parts: breadboard, jumper wires, LEDs, 1K (1,000 Ω) resistors (more parts in later lessons)
 - [Arduino IDE](https://www.arduino.cc/en/software) (starting in Lesson 2)
 - [Fritzing](https://fritzing.org/), plus our **Arduino Uno R4 WiFi** part for Fritzing from the [`arduinoParts`](arduinoParts/) folder (Lesson 1 shows how to add it)
 
@@ -72,6 +92,12 @@ arduinoFundamentals/
 │   ├── ard01_Walkthrough.md
 │   ├── ard01_StudyGuide.md
 │   ├── ard01_Task.md
+│   └── diagrams/
+├── ard02_blink/
+│   ├── ard02_Walkthrough.md
+│   ├── ard02_StudyGuide.md
+│   ├── ard02_Task.md
+│   ├── code/              ← finished example sketches
 │   └── diagrams/
 └── ...
 ```
