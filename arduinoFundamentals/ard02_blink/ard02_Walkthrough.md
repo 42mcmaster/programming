@@ -77,20 +77,25 @@ The Uno R4 WiFi has a tiny LED built onto the board, marked **L**. It is connect
 
    > The IDE puts every sketch in a **folder with the same name**. The sketch file ends in **`.ino`**. That's normal.
 
-3. You'll see two empty sections called `setup()` and `loop()`. **Delete everything** and type this code. **Type it yourself.** Don't copy and paste. Typing it is how you learn it.
+3. You'll see two empty sections called `setup()` and `loop()`. **Delete everything** and type the code below, **including the comments** (the lines that start with `//`). **Type it yourself.** Don't copy and paste. Typing it is how you learn it.
 
 ```cpp
 // Lesson 2: Blink the built-in LED
+// Lines that start with // are comments: notes for people. The Arduino ignores them.
 
-void setup() {
-  pinMode(LED_BUILTIN, OUTPUT);
-}
+// setup() is a FUNCTION: a named group of instructions.
+// "void" means the function doesn't give back an answer when it's done.
+// setup() runs ONE time, when the Arduino turns on.
+void setup() {                    // { starts the function's instructions
+  pinMode(LED_BUILTIN, OUTPUT);   // CALL the pinMode function: make the LED's pin send power OUT
+}                                 // } ends the function
 
+// loop() is also a function. It runs over and over, forever.
 void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);
-  delay(1000);
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(1000);
+  digitalWrite(LED_BUILTIN, HIGH);  // CALL digitalWrite: turn the pin ON (HIGH = 5 volts)
+  delay(1000);                      // CALL delay: wait 1000 milliseconds (1 second)
+  digitalWrite(LED_BUILTIN, LOW);   // turn the pin OFF (LOW = 0 volts)
+  delay(1000);                      // wait 1 second, then loop() starts over at the top
 }
 ```
 
@@ -100,23 +105,39 @@ void loop() {
 
 > The R4 WiFi may have been showing an animation on its LED grid (the matrix). That stops when you upload your own sketch. That's normal.
 
-### What each line does
+### The big idea
 
-| Code | What it means |
-|---|---|
-| `// Lesson 2: ...` | A **comment**. Anything after `//` is a note for people. The Arduino ignores it. |
-| `void setup() { ... }` | **setup** runs **one time** when the Arduino turns on or resets. Put things here that only need to happen once. |
-| `pinMode(LED_BUILTIN, OUTPUT);` | Sets the LED's pin to **OUTPUT**, which means the Arduino will send power **out** of that pin. `LED_BUILTIN` is a name that means pin 13. |
-| `void loop() { ... }` | **loop** runs **over and over, forever**, after setup is done. When it gets to the bottom, it starts again at the top. |
-| `digitalWrite(LED_BUILTIN, HIGH);` | Turns the pin **ON**. **HIGH** means 5 volts. The LED lights. |
-| `delay(1000);` | **Wait** 1000 **milliseconds**. 1000 milliseconds = 1 second. |
-| `digitalWrite(LED_BUILTIN, LOW);` | Turns the pin **OFF**. **LOW** means 0 volts. The LED goes dark. |
+Every Arduino sketch works like this:
+
+- **You write two functions:** `setup()` and `loop()`. You decide what goes inside them.
+- **Inside them, you call functions that Arduino already wrote:** `pinMode()`, `digitalWrite()`, and `delay()`. **Calling** a function means using it.
+- **You give a function information inside its parentheses.** These values are called **arguments**. If there's more than one, they are separated by commas.
+
+Here's one line, taken apart:
+
+```
+  digitalWrite(LED_BUILTIN, HIGH);
+  │            │            │    │
+  │            │            │    └── the semicolon ends the instruction
+  │            │            └─────── argument 2: on or off (HIGH = on)
+  │            └──────────────────── argument 1: WHICH pin (LED_BUILTIN is a name for pin 13)
+  └───────────────────────────────── the function's name: digitalWrite means "set a pin on or off"
+```
+
+`LED_BUILTIN`, `HIGH`, `LOW`, and `OUTPUT` are **ready-made names** that Arduino created so code is easier to read. `LED_BUILTIN` means pin **13**. So these two lines do exactly the same thing:
+
+```cpp
+digitalWrite(LED_BUILTIN, HIGH);
+digitalWrite(13, HIGH);
+```
 
 ### Three C++ rules you just used
 
 1. **Every instruction ends with a semicolon `;`**. It's like the period at the end of a sentence.
-2. **Curly braces `{ }` group instructions together.** Everything between `{` and `}` belongs to `setup` or to `loop`.
+2. **Curly braces `{ }` group instructions together.** Everything between `setup()`'s `{` and `}` belongs to `setup()`. Everything between `loop()`'s `{` and `}` belongs to `loop()`.
 3. **Capital letters matter.** `digitalWrite` works. `digitalwrite` or `DigitalWrite` does not.
+
+> Want more detail? See [Study Guide section 4: Functions](ard02_StudyGuide.md#4-how-a-sketch-is-organized-setup-and-loop).
 
 ---
 
@@ -192,14 +213,14 @@ Look at the [schematic](diagrams/ard02_schematic.png). It's the same as Lesson 1
 // Circuit: pin D8 -> 1K resistor -> LED -> GND
 
 void setup() {
-  pinMode(8, OUTPUT);     // Pin 8 sends power out
+  pinMode(8, OUTPUT);     // argument 1 is the pin number: 8. Pin 8 sends power out.
 }
 
 void loop() {
-  digitalWrite(8, HIGH);  // Pin 8 ON (5 volts): LED on
-  delay(500);             // Wait half a second
-  digitalWrite(8, LOW);   // Pin 8 OFF (0 volts): LED off
-  delay(500);             // Wait half a second
+  digitalWrite(8, HIGH);  // pin 8 ON (5 volts): LED on
+  delay(500);             // wait half a second (500 milliseconds)
+  digitalWrite(8, LOW);   // pin 8 OFF (0 volts): LED off
+  delay(500);             // wait half a second
 }
 ```
 

@@ -100,24 +100,59 @@ void loop() {
 
 When the Arduino gets to the closing `}` of `loop()`, it jumps back to the top of `loop()` and starts again. It never stops until you unplug it or upload a new sketch.
 
-### What are setup and loop, exactly?
+### Functions
 
-They are **functions**. A function is a named group of instructions. You'll write your own functions in a later lesson. For now, here are the pieces:
+A **function** is a named group of instructions. There are two ways you use functions:
+
+1. **Define** (write) a function: you create it and decide what's inside. You define `setup()` and `loop()` in every sketch.
+2. **Call** (use) a function: you run a function that already exists. Arduino already wrote `pinMode()`, `digitalWrite()`, and `delay()`. You just call them.
+
+### Defining a function
 
 ```cpp
-void setup() {
-  pinMode(8, OUTPUT);
-}
+void setup() {         // the first line names the function
+  pinMode(8, OUTPUT);  // the instructions inside the braces are the function's BODY
+}                      // the closing brace ends the function
 ```
 
 | Piece | Meaning |
 |---|---|
-| `void` | This function doesn't send back an answer when it's done. (You'll learn more later. For now, `setup` and `loop` always start with `void`.) |
+| `void` | The function doesn't **give back** an answer when it's done. Some functions do give back an answer. You'll see those later. `setup` and `loop` always use `void`. |
 | `setup` | The function's **name** |
-| `()` | Parentheses. Every function has them. |
-| `{` and `}` | The **body**: the instructions that belong to this function |
+| `()` | Parentheses. Every function has them, even when they're empty. |
+| `{` and `}` | Start and end of the function's **body**: the instructions that belong to it |
 
-`pinMode()`, `digitalWrite()`, and `delay()` are also functions. They are already written for you by Arduino. When you write `delay(1000);`, you are **calling** (using) the delay function and giving it the number `1000`.
+### Calling a function
+
+```cpp
+delay(1000);
+```
+
+This line **calls** the `delay` function. The `1000` inside the parentheses is an **argument**: information you give the function so it knows what to do. `delay` needs one argument: how many milliseconds to wait.
+
+Some functions need more than one argument. They are separated by **commas**:
+
+```cpp
+digitalWrite(8, HIGH);   // 2 arguments: WHICH pin (8), and on or off (HIGH)
+pinMode(8, OUTPUT);      // 2 arguments: WHICH pin (8), and what kind of pin (OUTPUT)
+```
+
+**The order of arguments matters.** For `digitalWrite`, the pin always comes first. `digitalWrite(HIGH, 8)` would be wrong.
+
+### Ready-made names
+
+`LED_BUILTIN`, `HIGH`, `LOW`, and `OUTPUT` are **ready-made names** that Arduino created. They stand for numbers, but words are easier to read than numbers. For example, `LED_BUILTIN` means **13**, the pin of the built-in LED. These two lines do exactly the same thing:
+
+```cpp
+digitalWrite(LED_BUILTIN, HIGH);
+digitalWrite(13, HIGH);
+```
+
+These names are written in ALL CAPS so they're easy to spot. (In programming, a name for a value that never changes is called a **constant**. You'll make your own in Lesson 3.)
+
+### The big idea
+
+> You **define** `setup()` and `loop()`. Inside them, you **call** functions like `pinMode()`, `digitalWrite()`, and `delay()`, and give them **arguments** inside the parentheses.
 
 ---
 
@@ -380,7 +415,11 @@ void loop() {
 | **IDE** | Integrated Development Environment: a program for writing, checking, and uploading code |
 | **Port** | The USB connection the computer uses to talk to the Arduino |
 | **Function** | A named group of instructions, like `setup()`, `loop()`, or `delay()` |
-| **Call** | Use a function, like `delay(1000);` |
+| **Define** | Write a function and decide what's inside it. You define `setup()` and `loop()`. |
+| **Call** | Use a function that already exists, like `delay(1000);` |
+| **Argument** | A value you give a function inside its parentheses, like the `1000` in `delay(1000)` |
+| **void** | Means a function doesn't give back an answer when it's done |
+| **Constant** | A name for a value that never changes, like `LED_BUILTIN` (13) or `HIGH` |
 | **setup()** | The function that runs once when the Arduino starts |
 | **loop()** | The function that runs over and over forever |
 | **Statement** | One instruction, ending with a semicolon |
@@ -426,6 +465,9 @@ void loop() {
 11. Your code uses pin 9, but your wire is in D8. What happens?
 12. Why does the LED look like it's always on when both delays are 10?
 13. Why do we use a 1K resistor with the LED on a digital pin?
+14. In `pinMode(8, OUTPUT);`, what is the function's name, and what are its arguments?
+15. What's the difference between **defining** a function and **calling** a function? Give one example of each from a Blink sketch.
+16. What does `void` mean in `void loop()`?
 
 <details>
 <summary>Answers (try first!)</summary>
@@ -443,6 +485,9 @@ void loop() {
 11. The LED doesn't blink. The code is turning pin 9 on and off, but nothing is connected to pin 9.
 12. The LED is blinking 50 times a second, which is too fast for your eyes to see, so it blurs into "on."
 13. Each R4 pin can only give about 8 mA safely. The 1K resistor keeps the LED at about 3 mA.
+14. The name is `pinMode`. The arguments are `8` (which pin) and `OUTPUT` (what kind of pin).
+15. **Defining** means writing a function and what's inside it, like `void loop() { ... }`. **Calling** means using a function that already exists, like `delay(500);`.
+16. The function doesn't give back an answer when it's done.
 
 </details>
 

@@ -2,7 +2,7 @@
 // Circuit: pin D8 -> 1K resistor -> LED long leg (+) -> LED short leg (-) -> GND
 
 void setup() {
-  pinMode(8, OUTPUT);     // Pin 8 will send power OUT to the LED
+  pinMode(8, OUTPUT);     // argument 1 is the pin number: 8. Pin 8 sends power OUT to the LED.
 }
 
 void loop() {
