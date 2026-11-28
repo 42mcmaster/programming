@@ -26,7 +26,7 @@ Each lesson folder has:
 |---|---|
 | `ardXX_Walkthrough.md` | Step-by-step instructions to follow in class |
 | `ardXX_StudyGuide.md` | Full explanations and reference. Good for studying and printing. |
-| `ardXXa_Task.md` | What you build and turn in |
+| `ardXX_Task.md` | What you build and turn in |
 | `diagrams/` | Breadboard diagrams, part close-ups, and schematics (PNG to view or print, SVG to edit) |
 
 ## Lessons
@@ -71,7 +71,7 @@ arduinoFundamentals/
 ├── ard01_oneLED/
 │   ├── ard01_Walkthrough.md
 │   ├── ard01_StudyGuide.md
-│   ├── ard01a_Task.md
+│   ├── ard01_Task.md
 │   └── diagrams/
 └── ...
 ```

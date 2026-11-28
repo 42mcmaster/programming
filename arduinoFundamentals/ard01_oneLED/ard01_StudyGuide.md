@@ -13,10 +13,11 @@ This guide explains everything in Lesson 1. Use it to study, and keep it as a re
 7. [The Resistor](#7-the-resistor)
 8. [Why 1K? (The Math)](#8-why-1k-the-math)
 9. [Reading a Circuit Diagram (Schematic)](#9-reading-a-circuit-diagram-schematic)
-10. [Safety Rules](#10-safety-rules)
-11. [Words to Know](#11-words-to-know)
-12. [Practice Questions](#12-practice-questions)
-13. [ODE Competencies Covered](#13-ode-competencies-covered)
+10. [Series and Parallel Circuits](#10-series-and-parallel-circuits)
+11. [Safety Rules](#11-safety-rules)
+12. [Words to Know](#12-words-to-know)
+13. [Practice Questions](#13-practice-questions)
+14. [ODE Competencies Covered](#14-ode-competencies-covered)
 
 ---
 
@@ -316,12 +317,89 @@ A **schematic** is a simple drawing of a circuit that uses symbols instead of pi
 | Zig-zag line | Resistor |
 | Triangle pointing at a line, with arrows | LED. The **triangle side** is the long leg (+). The **line side** is the short leg (−). The triangle points in the direction electricity flows. |
 | Three short lines getting smaller | Ground (GND) |
+| Small circle with "5V" | The 5V power connection |
+| **Dot** where lines meet | The wires are **connected** at that spot. You will see dots in circuits that split into branches. |
 
 Fritzing draws a schematic for you in its **Schematic** view. As your circuits get bigger, the schematic is often easier to read than the breadboard picture.
 
+### Going from a schematic to a breadboard
+
+A schematic shows **what connects to what**. It does **not** show where to put things on the breadboard. You decide that. Here is a method that always works:
+
+1. **Find every connection point.** A connection point is any spot on the schematic where two or more parts connect (along a line, or at a dot). Example: in the Lesson 1 schematic, the line between the resistor and the LED is one connection point.
+2. **Give each connection point its own place on the breadboard.**
+   - The **5V** line goes on the **+ rail**.
+   - The **GND** line goes on the **− rail**.
+   - Every other connection point gets its own **column** (5 connected holes).
+3. **Plug in each part** so each leg goes into the column (or rail) for the connection point it touches on the schematic.
+4. **Check:** a part's two legs must **never** be in the same column. If they are, that part is skipped (shorted out).
+5. **Trace it.** Put your finger on 5V in the schematic and follow the path. At the same time, follow the same path on your breadboard. They should match.
+
+**Lesson 1 example:**
+
+| Connection point on the schematic | Place on the breadboard |
+|---|---|
+| 5V | + rail (then a red jumper to column 5) |
+| 5V side of the resistor | Column 5 |
+| Between the resistor and the LED's long leg | Column 10 |
+| Between the LED's short leg and GND | Column 11 (then a black jumper to the − rail) |
+| GND | − rail |
+
 ---
 
-## 10. Safety Rules
+## 10. Series and Parallel Circuits
+
+When a circuit has more than one LED, there are two basic ways to connect them: **series** and **parallel**.
+
+### Series: one path
+
+In a **series** circuit, the parts are connected **one after another** in a single loop. All the electricity goes through every part.
+
+![Two LEDs in series](diagrams/ard01_task_series_schematic.png)
+
+On a breadboard, two LEDs are in series when the **short leg of the first LED** and the **long leg of the second LED** share a column.
+
+**What happens:**
+
+- **The same current goes through every part.** There is only one path, so there is nowhere else for it to go.
+- **The voltage gets shared.** Each red LED uses about 2 volts. With two LEDs: 5 − 2 − 2 = **1 volt** left for the resistor.
+- **Less current flows.** Ohm's Law: 1 V ÷ 1,000 Ω = **1 mA**. With one LED it was 3 mA.
+- **Both LEDs are dimmer** than a single LED, and they are **equally dim**, because the same current goes through both.
+- **If one LED is removed or burns out, the whole loop is broken** and every LED goes off.
+- **Three red LEDs in series won't light at all.** They need about 2 + 2 + 2 = 6 volts, and the Arduino only gives 5.
+
+> Old holiday light strings were wired in series. That's why one bad bulb could make the whole string go dark.
+
+### Parallel: separate paths
+
+In a **parallel** circuit, the circuit **splits into separate paths**, called **branches**. Each branch connects to 5V on one end and GND on the other.
+
+![Three LEDs in parallel](diagrams/ard01_task_parallel_schematic.png)
+
+On a breadboard, the **rails** make parallel circuits easy. Each branch connects to the + rail and to the − rail on its own.
+
+**What happens:**
+
+- **Every branch gets the full 5 volts.**
+- **Each branch is like its own Lesson 1 circuit.** With a 1K resistor, each LED gets about **3 mA** and is just as bright as a single LED.
+- **The currents add up.** Three branches × 3 mA = **9 mA** total coming from the Arduino.
+- **If one LED is removed, the others stay on.** The other branches are still complete loops.
+
+**Give every LED its own resistor.** If several LEDs in parallel share one resistor, the current does not split evenly. One LED can take most of it while the others stay dim. One resistor per LED keeps them all equal and safe.
+
+### Series vs. parallel side by side
+
+| | Series | Parallel |
+|---|---|---|
+| Paths for electricity | One | More than one (branches) |
+| Current | The same through every part | Splits between branches, then adds back together |
+| Voltage | Shared between the parts | Every branch gets the full voltage |
+| Brightness (our LEDs) | Dimmer than one LED alone | Same as one LED alone |
+| One LED removed | Everything goes off | The others stay on |
+
+---
+
+## 11. Safety Rules
 
 1. **Unplug the USB cable** before you build or change a circuit.
 2. **Check your circuit before plugging in.** Trace the path from 5V to GND with your finger.
@@ -331,7 +409,7 @@ Fritzing draws a schematic for you in its **Schematic** view. As your circuits g
 
 ---
 
-## 11. Words to Know
+## 12. Words to Know
 
 | Word | Meaning |
 |---|---|
@@ -358,11 +436,15 @@ Fritzing draws a schematic for you in its **Schematic** view. As your circuits g
 | **Color bands** | The stripes on a resistor that tell its value |
 | **Jumper wire** | A wire with a pin on each end, for connecting holes |
 | **Schematic** | A circuit diagram drawn with symbols |
+| **Connection point** | A spot on a schematic where parts connect. On a breadboard, each one gets its own column or rail. |
+| **Series** | Parts connected one after another in a single path. The same current goes through each part. |
+| **Parallel** | Parts connected in separate side-by-side paths (branches). Each branch gets the full voltage. |
+| **Branch** | One of the separate paths in a parallel circuit |
 | **Fritzing** | A program for designing circuits on screen: breadboard, schematic, and circuit board views |
 
 ---
 
-## 12. Practice Questions
+## 13. Practice Questions
 
 1. What are the three ideas in the water comparison, and what does each one match in electricity?
 2. On a breadboard, are holes **f7** and **j7** connected? What about **e7** and **f7**? Explain.
@@ -374,6 +456,11 @@ Fritzing draws a schematic for you in its **Schematic** view. As your circuits g
 8. Use Ohm's Law: if 3 volts are across a 2,000 Ω (2K) resistor, how much current flows? Give your answer in mA.
 9. Why do we use 1K instead of 220R with the Uno R4?
 10. In a schematic, which side of the LED symbol is the long leg?
+11. What does a dot mean where lines meet on a schematic?
+12. Two red LEDs are in series with a 1K resistor on 5V. How much current flows? Are the LEDs brighter or dimmer than one LED alone?
+13. Why won't three red LEDs in series light up on 5V?
+14. Three LEDs are in parallel, each with its own 1K resistor. One LED is pulled out. What happens to the other two?
+15. On a breadboard, how can you tell that two LEDs are in series?
 
 <details>
 <summary>Answers (try first!)</summary>
@@ -388,12 +475,17 @@ Fritzing draws a schematic for you in its **Schematic** view. As your circuits g
 8. I = 3 ÷ 2000 = 0.0015 A = **1.5 mA**.
 9. Each R4 digital pin can only safely give about 8 mA. 1K keeps the LED at about 3 mA. 220R would be about 14 mA, which is too much.
 10. The **triangle** side is the long leg (+). The line side is the short leg (−).
+11. The wires are **connected** at that spot.
+12. 5 − 2 − 2 = 1 V for the resistor. 1 ÷ 1,000 = **1 mA**. The LEDs are **dimmer** (one LED alone gets 3 mA).
+13. They need about 6 volts (2 + 2 + 2), and the Arduino only gives 5 volts.
+14. They **stay on**. Their branches are still complete loops.
+15. The short leg of one LED and the long leg of the other LED are in the **same column**.
 
 </details>
 
 ---
 
-## 13. ODE Competencies Covered
+## 14. ODE Competencies Covered
 
 From the ODE **Programming (145060)** course outline:
 

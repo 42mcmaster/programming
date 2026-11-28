@@ -133,11 +133,13 @@ You can also find it any time by typing **R4** in the Parts search.
 
 ### Add the parts
 
-Use the **search** (magnifying glass) in the Parts panel to find each part. Drag each one onto the screen.
+Use the **search** (magnifying glass) in the Parts panel to find most parts. Drag each one onto the screen.
+
+> **About the SIM section:** the Parts panel has a section called **SIM**. Parts in SIM work with Fritzing's simulator, which can show whether an LED lights up. We take the LED from SIM so you can use the simulator later (see [the end of Part 3](#extra-test-the-circuit-with-fritzings-simulator)).
 
 1. Click **MINE** in the Parts panel (or search **R4**) and drag the **Arduino UNO R4 WiFi** to the **left** of the breadboard. Find the **5V** and **GND** pins on its bottom edge. Hover over a pin to see its name.
-2. Search **resistor** and drag one in. Click it, then look at the **Inspector** panel. Change **resistance** to **1kΩ**. Check that the color bands on screen change. (Fritzing may draw a tan 4-band resistor: brown, black, red. That is still 1K. It just uses the 4-band style.)
-3. Search **LED** and drag in a red LED. Hover your mouse over each leg. Fritzing shows the leg's name: **anode (+)** or **cathode (−)**. In Fritzing's picture, the anode (long, +) leg is drawn with a **bend**.
+2. Search **resistor** and drag one in. Click it, then look at the **Inspector** panel. Change **resistance** to **1kΩ**. Check that the color bands on screen change. (The resistor in Fritzing may not look exactly like the real one. If it shows 4 bands, 1K is brown, black, red. It is still 1K.) This resistor already works with the simulator.
+3. Click the **SIM** section of the Parts panel and drag in the **red LED** from there. Hover your mouse over each leg. Fritzing shows the leg's name: **anode (+)** or **cathode (−)**. In Fritzing's picture, the anode (long, +) leg is drawn with a **bend**.
 
 ### Place the parts and wires
 
@@ -167,7 +169,7 @@ Follow the numbered steps on the build diagram:
 Fritzing has a **Simulate** button that shows whether an LED would light up. Two things to know first:
 
 - The simulator **does not work with Arduino boards**. The Arduino turns gray and gives no power. To simulate, you swap the Arduino for a **battery**.
-- The simulator only works with parts that have a simulation model. Use parts from the **SIM** section of the Parts panel. A part that turns **gray** when you press Simulate is being skipped.
+- The simulator only works with parts that have a simulation model, like the LED you took from the **SIM** section. A part that turns **gray** when you press Simulate is being skipped.
 
 **Set it up:**
 
@@ -175,9 +177,10 @@ Fritzing has a **Simulate** button that shows whether an LED would light up. Two
 2. Delete the Arduino and its two wires.
 3. In the Parts panel, open the **SIM** section. Drag in a **battery**. In the **Inspector**, set its **voltage** to **5V**.
 4. Connect the battery's **+** to the **+ rail** and its **−** to the **− rail**.
-5. Replace the LED and resistor with the LED and resistor from the **SIM** section. Put them in the same holes as before.
-6. In the Inspector, set the resistor to **220Ω** (for the simulator only, see below).
-7. Click **Simulate**. The LED on screen should light up.
+5. In the Inspector, set the resistor to **220Ω** (for the simulator only, see below).
+6. Click **Simulate**. The LED on screen should light up.
+
+> If your LED turns gray, it is not the SIM LED. Delete it and drag in the red LED from the **SIM** section, in the same holes.
 
 **Why 220Ω in the simulator, when the real circuit uses 1K?**
 
@@ -269,4 +272,4 @@ Unplug the USB cable first, then check these in order:
 - [ ] I built the circuit in Fritzing and saved `ard01_oneLED.fzz`.
 - [ ] I built the circuit on a real breadboard and the LED lit up.
 - [ ] I did the four experiments and wrote down what happened.
-- [ ] I finished the task in [`ard01a_Task.md`](ard01a_Task.md).
+- [ ] I finished the task in [`ard01_Task.md`](ard01_Task.md).
