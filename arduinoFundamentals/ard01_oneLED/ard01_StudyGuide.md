@@ -149,6 +149,8 @@ An LED does not limit how much current goes through it. If you connect it straig
 
 A **resistor** adds resistance to a circuit. It limits the current so other parts (like the LED) get a safe amount.
 
+The resistors in our kits are small **blue** parts with a wire leg on each end and **5 colored bands**.
+
 - It works **either way around**. It has no + or − side.
 - Its value is measured in **ohms (Ω)**.
 - Its value is shown by colored **bands** painted on it.
@@ -254,7 +256,7 @@ You will almost never need the tolerance for our projects. A few ohms either way
 
 ### 4-band resistors
 
-You will also see resistors with only **4 bands**, usually with a tan body. They work the same way, but there are only **two** digit bands (not three), then the zeros band, then a gold or silver tolerance band. Hold the gold or silver band on the right. A 1K resistor with 4 bands is **brown, black, red, gold** (1, 0, plus 2 zeros).
+Our kits do **not** have these, but you will see them in **Fritzing** and in online tutorials. They have only **4 bands**, usually on a tan body. They work the same way, but there are only **two** digit bands (not three), then the zeros band, then a gold or silver tolerance band. Hold the gold or silver band on the right. A 1K resistor with 4 bands is **brown, black, red, gold** (1, 0, plus 2 zeros).
 
 ---
 

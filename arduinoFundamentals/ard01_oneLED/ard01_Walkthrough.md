@@ -58,7 +58,7 @@ Pick up an LED from your kit and look closely.
 
 ### The resistor
 
-- It is a small tan part with colored stripes (called **bands**).
+- It is a small **blue** part with **5** colored stripes (called **bands**).
 - Our resistor is **1K**, which means **1,000 Ω** (say "one thousand ohms" or "one K"). Its bands are **brown, black, black, brown, brown**.
 - To read the bands, hold the resistor so the **wider gap** between bands is on the right. Then read left to right. (The [Study Guide](ard01_StudyGuide.md#7-the-resistor) explains how.)
 - A resistor works **either way around**. Direction does not matter.
