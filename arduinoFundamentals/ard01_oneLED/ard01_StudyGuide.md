@@ -405,7 +405,7 @@ On a breadboard, the **rails** make parallel circuits easy. Each branch connects
 2. **Check your circuit before plugging in.** Trace the path from 5V to GND with your finger.
 3. **Every LED gets a resistor.** Use 1K (1,000 Ω).
 4. **Never connect 5V (or the + rail) straight to GND (or the − rail).** That is a short circuit.
-5. If anything gets **hot**, smells like burning, or the Arduino's power light goes out, **unplug right away** and tell the teacher.
+5. If anything gets **hot**, smells like burning, or the Arduino's power light goes out, **unplug right away** and tell Mr. McMaster.
 
 ---
 

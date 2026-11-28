@@ -24,7 +24,7 @@ Before you start, read these two parts of the [Study Guide](ard01_StudyGuide.md)
 2. In Fritzing, use the **Arduino UNO R4 WiFi** part, **1kΩ** resistors, and the **red LED from the SIM section**.
 3. On the real breadboard, use **1K resistors** (blue, brown-black-black-brown-brown) for every LED.
 4. **USB cable unplugged** while you build. Check your work before you plug in.
-5. **Show your teacher** each working circuit before you take it apart.
+5. **Show Mr. McMaster** each working circuit before you take it apart.
 
 ---
 
@@ -48,9 +48,9 @@ Before you start, read these two parts of the [Study Guide](ard01_StudyGuide.md)
 2. Plug in the USB cable.
 3. **Compare:** look at the single LED from Lesson 1 and the two LEDs in series. Which is brighter? Are the two series LEDs the same brightness as each other?
 
-### Show your teacher
+### Show Mr. McMaster
 
-Show your teacher both circuits lit up side by side, and tell them which is brighter and why.
+Show Mr. McMaster both circuits lit up side by side, and tell him which is brighter and why.
 
 ---
 
@@ -74,9 +74,9 @@ Show your teacher both circuits lit up side by side, and tell them which is brig
 2. Build the parallel circuit.
 3. Plug in the USB cable. All three LEDs should light up, and they should all be **the same brightness**.
 
-### Show your teacher
+### Show Mr. McMaster
 
-Show your teacher all three LEDs lit. Then, **with the USB cable still plugged in, gently pull one LED out** of the breadboard. What happens to the other two? Put it back when you're done.
+Show Mr. McMaster all three LEDs lit. Then, **with the USB cable still plugged in, gently pull one LED out** of the breadboard. What happens to the other two? Put it back when you're done.
 
 ---
 
@@ -84,13 +84,13 @@ Show your teacher all three LEDs lit. Then, **with the USB cable still plugged i
 
 Finished early? Go back to Build 1 and add a **third LED** in series (5V → resistor → LED 1 → LED 2 → LED 3 → GND).
 
-Before you plug it in, predict: will the LEDs be dimmer, the same, or something else? Then try it and show your teacher. Can you explain what happened? (Hint: Study Guide section 10.)
+Before you plug it in, predict: will the LEDs be dimmer, the same, or something else? Then try it and show Mr. McMaster. Can you explain what happened? (Hint: Study Guide section 10.)
 
 ---
 
 ## What You Turn In
 
-1. **Teacher sign-off** for Build 1 and Build 2 (your teacher checks you off in class).
+1. **Sign-off from Mr. McMaster** for Build 1 and Build 2 (he checks you off in class).
 2. Your two Fritzing files in your Arduino GitHub repository, in a folder named **`ard01`**:
 
 | File | What it is |
@@ -105,9 +105,9 @@ Commit and push them.
 | What's checked | Points |
 |---|---|
 | Build 1 Fritzing file is correct | 1 |
-| Build 1 works on the real breadboard and was shown to the teacher | 1.5 |
+| Build 1 works on the real breadboard and was shown to Mr. McMaster | 1.5 |
 | Build 2 Fritzing file is correct | 1 |
-| Build 2 works on the real breadboard and was shown to the teacher | 1.5 |
+| Build 2 works on the real breadboard and was shown to Mr. McMaster | 1.5 |
 
 ---
 

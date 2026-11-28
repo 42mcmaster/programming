@@ -59,7 +59,7 @@ Each lesson folder has:
 2. Check your circuit before plugging in.
 3. Every LED gets a resistor. Use 1K (1,000 Ω).
 4. Never connect 5V straight to GND. That's a short circuit.
-5. If anything gets hot or smells like burning, unplug right away and tell the teacher.
+5. If anything gets hot or smells like burning, unplug right away and tell Mr. McMaster.
 
 ## Folder Layout
 
