@@ -167,35 +167,82 @@ The resistors in our kits come in bags or strips with short labels. Here is how 
 
 Our kits have: 10R, 100R, 220R, 330R, **1K**, 2K, 5K1, 10K, 100K, 1M.
 
-### Reading the color bands (5-band resistors)
+### Why resistors use colors
 
-Our kit resistors are **blue with 5 bands**. If you lose track of which bag a resistor came from, you can read its value from the bands.
+Resistors are too small to print numbers on, and printed numbers would rub off or be hidden when the resistor is turned. So resistor makers everywhere use the same **color code**: each color stands for a number. Colored bands go all the way around the resistor, so you can read them from any side.
 
-| Band | Meaning |
+### The colors and their numbers
+
+Each color always stands for the same number, 0 through 9:
+
+| Color | Number |
 |---|---|
-| 1st band | First digit |
-| 2nd band | Second digit |
-| 3rd band | Third digit |
-| 4th band | How many zeros to add |
-| 5th band | Tolerance: how accurate the value is. Brown = ±1%. |
+| Black | 0 |
+| Brown | 1 |
+| Red | 2 |
+| Orange | 3 |
+| Yellow | 4 |
+| Green | 5 |
+| Blue | 6 |
+| Violet | 7 |
+| Gray | 8 |
+| White | 9 |
 
-**Which end do I start from?** Look for the **wider gap**. The gap between the 4th and 5th bands is a little wider than the others. Hold the resistor so the wider gap is on the **right**, then read from the **left**.
+**Memory help:** after black (0) and brown (1), the colors go in **rainbow order**: red, orange, yellow, green, blue, violet. Then gray and white finish the list.
 
-This matters. Our 1K resistor read the right way is **brown, black, black, brown, brown** = 1, 0, 0, plus 1 zero = **1,000 Ω**. Read backward, the same resistor looks like brown, brown, black, black, brown, which would mean 110 Ω.
+### What each band means
 
-**Color code:**
+The **position** of a band tells you how to use its number. Our kit resistors are **blue with 5 bands**:
 
-| Color | Digit | Color | Digit |
-|---|---|---|---|
-| Black | 0 | Green | 5 |
-| Brown | 1 | Blue | 6 |
-| Red | 2 | Violet | 7 |
-| Orange | 3 | Gray | 8 |
-| Yellow | 4 | White | 9 |
+| Band | What it tells you | How to use the color |
+|---|---|---|
+| 1st band | First digit | Write down the color's number |
+| 2nd band | Second digit | Write down the color's number |
+| 3rd band | Third digit | Write down the color's number |
+| 4th band | How many zeros to add after the digits | The color's number = how many zeros. Black = add 0 zeros, brown = add 1 zero, red = add 2 zeros, and so on. |
+| 5th band | Tolerance (how accurate the resistor is) | **This band uses its own chart.** See the tolerance section below. |
 
-**Our resistor:** brown (1), black (0), black (0), brown (add 1 zero), brown (±1%) → **1, 0, 0, 0 → 1,000 Ω = 1K**.
+So the first 4 bands all use the same 0–9 color chart. Bands 1–3 give you digits. Band 4 tells you how many zeros to put after them.
 
-**More examples from our kit (5-band):**
+**Example: our 1K resistor**
+
+| Band | Color | Means |
+|---|---|---|
+| 1st | Brown | 1 |
+| 2nd | Black | 0 |
+| 3rd | Black | 0 |
+| 4th | Brown | add 1 zero |
+| 5th | Brown | ±1% |
+
+Digits **1 0 0**, then add **1 zero** → **1 0 0 0** = **1,000 Ω** = **1K**.
+
+### Which end do I start from?
+
+Look for the **wider gap**. The gap between the 4th and 5th bands is a little wider than the others. Hold the resistor so the wider gap is on the **right**, then read from the **left**.
+
+This matters. Our 1K resistor read the right way is **brown, black, black, brown, brown**. Read backward, the same resistor looks like brown, brown, black, black, brown, which would mean 1, 1, 0 with no zeros added = 110 Ω.
+
+### The last band: tolerance
+
+No factory can make every resistor exactly perfect. **Tolerance** tells you how close to its value a resistor is guaranteed to be.
+
+Our 1K resistor has a brown last band, which means **±1%** ("plus or minus one percent"):
+
+- 1% of 1,000 Ω is 10 Ω.
+- So the real resistor could be anywhere from **990 Ω to 1,010 Ω**.
+
+**The tolerance band does NOT use the 0–9 chart.** It has its own short chart:
+
+| Last-band color | Tolerance | Usually seen on |
+|---|---|---|
+| Brown | ±1% | 5-band resistors (like ours) |
+| Red | ±2% | 5-band resistors |
+| Gold | ±5% | 4-band resistors |
+| Silver | ±10% | Older 4-band resistors |
+
+You will almost never need the tolerance for our projects. A few ohms either way does not change how bright an LED looks. The main use of the last band is to tell you **which end is the end**, so you read the resistor the right way around.
+
+### More examples from our kit (5-band)
 
 | Bands | Digits | Zeros | Value |
 |---|---|---|---|
@@ -207,7 +254,7 @@ This matters. Our 1K resistor read the right way is **brown, black, black, brown
 
 ### 4-band resistors
 
-You will also see resistors with only **4 bands**, usually with a tan body. They work the same way, but there are only **two** digit bands, then the zeros band, then a gold or silver tolerance band. Hold the gold or silver band on the right. A 1K resistor with 4 bands is **brown, black, red, gold** (1, 0, plus 2 zeros).
+You will also see resistors with only **4 bands**, usually with a tan body. They work the same way, but there are only **two** digit bands (not three), then the zeros band, then a gold or silver tolerance band. Hold the gold or silver band on the right. A 1K resistor with 4 bands is **brown, black, red, gold** (1, 0, plus 2 zeros).
 
 ---
 
