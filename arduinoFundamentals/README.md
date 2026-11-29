@@ -36,16 +36,16 @@ Each lesson folder has:
 | # | Lesson | Status |
 |---|---|---|
 | 1 | [Light One LED (No Code)](ard01_oneLED/ard01_Walkthrough.md) | Ready |
-| 2 | [Blink an LED with Code](ard02_blink/ard02_Walkthrough.md) | Ready for review |
-| 3 | Traffic Light | Planned |
+| 2 | [Blink an LED with Code](ard02_blink/ard02_Walkthrough.md) | Ready |
+| 3 | [Traffic Light](ard03_trafficLight/ard03_Walkthrough.md) | Ready for review |
 
 ### Unit 2: Inputs and Decisions
 
 | # | Lesson | Status |
 |---|---|---|
-| 4 | Pushbutton | Planned |
-| 5 | Two Buttons and a Buzzer | Planned |
-| 6 | LED Chaser | Planned |
+| 4 | [Pushbutton](ard04_pushbutton/ard04_Walkthrough.md) | Ready for review |
+| 5 | [Two Buttons and a Buzzer](ard05_twoButtonsBuzzer/ard05_Walkthrough.md) | Ready for review |
+| 6 | [LED Chaser](ard06_ledChaser/ard06_Walkthrough.md) | Ready for review |
 
 ### Unit 3: Analog Input, Joystick, and Displays
 
@@ -74,7 +74,7 @@ Design a game controller, build it on a breadboard, lay it out as a circuit boar
 ## What You Need
 
 - Arduino Uno R4 WiFi and a USB-C cable
-- SunFounder Elite Explorer Kit parts: breadboard, jumper wires, LEDs, 1K (1,000 Ω) resistors (more parts in later lessons)
+- SunFounder Elite Explorer Kit parts: breadboard, jumper wires, LEDs, 1K (1,000 Ω) resistors, pushbuttons, an active buzzer, and an S8050 transistor (more parts in later lessons)
 - [Arduino IDE](https://www.arduino.cc/en/software) (starting in Lesson 2)
 - [Fritzing](https://fritzing.org/), plus our **Arduino Uno R4 WiFi** part for Fritzing from the [`arduinoParts`](arduinoParts/) folder (Lesson 1 shows how to add it)
 
@@ -95,15 +95,20 @@ arduinoFundamentals/
 ├── arduinoParts/          ← Fritzing part for the Arduino Uno R4 WiFi (.fzpz)
 ├── reference/             ← board guide and other reference material
 ├── ard01_oneLED/
-│   ├── ard01_Walkthrough.md
-│   ├── ard01_StudyGuide.md
-│   ├── ard01_Task.md
-│   └── diagrams/
 ├── ard02_blink/
-│   ├── ard02_Walkthrough.md
-│   ├── ard02_StudyGuide.md
-│   ├── ard02_Task.md
-│   ├── code/              ← finished example sketches
-│   └── diagrams/
-└── ...
+├── ard03_trafficLight/
+├── ard04_pushbutton/
+├── ard05_twoButtonsBuzzer/
+└── ard06_ledChaser/
+```
+
+Each lesson folder has the same layout:
+
+```
+ardXX_lessonName/
+├── ardXX_Walkthrough.md
+├── ardXX_StudyGuide.md
+├── ardXX_Task.md
+├── code/                  ← finished example sketches (Lesson 2 and later)
+└── diagrams/              ← breadboard diagrams and schematics
 ```
